@@ -1,0 +1,24 @@
+{
+  "language": "Spanish",
+  "source": "Guirao & Jurado (1990), FFrequency of Occurence of Phonemes in American Spanish",
+  "total_consonant_tokens": 84576,
+  "consonants": {
+    "p":  { "count": 4392,  "proportion": 0.051930 },
+    "b":  { "count": 5044,  "proportion": 0.059639 },
+    "t":  { "count": 7347,  "proportion": 0.086869 },
+    "d":  { "count": 6550,  "proportion": 0.077445 },
+    "k":  { "count": 7064,  "proportion": 0.083523 },
+    "g":  { "count": 1814,  "proportion": 0.021448 },
+    "m":  { "count": 5188,  "proportion": 0.061341 },
+    "n":  { "count": 11699, "proportion": 0.138325 },
+    "ɲ":  { "count": 399,   "proportion": 0.004718 },
+    "f":  { "count": 871,   "proportion": 0.010298 },
+    "s":  { "count": 15384, "proportion": 0.181896 },
+    "ʒ":  { "count": 1183,  "proportion": 0.013987 },
+    "x":  { "count": 1150,  "proportion": 0.013597 },
+    "tʃ": { "count": 650,   "proportion": 0.007685 },
+    "l":  { "count": 6354,  "proportion": 0.075128 },
+    "r":  { "count": 8855,  "proportion": 0.104699 },
+    "rr": { "count": 632,   "proportion": 0.007473 }
+  }
+}

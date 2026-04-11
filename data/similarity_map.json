@@ -1,0 +1,20 @@
+{
+  "description": "Similarity mapping for mass comparison exercise (Finnish -> Spanish). Each Finnish consonant lists the Spanish consonants considered phonetically similar: same or near place of articulation, with voicing alternations and manner approximations allowed.",
+  "L1": "Finnish",
+  "L2": "Spanish",
+  "similar_pairs": {
+    "p":  ["p", "b"],
+    "t":  ["t", "d", "tʃ"],
+    "d":  ["t", "d"],
+    "k":  ["k", "g"],
+    "m":  ["m", "n", "ɲ"],
+    "n":  ["m", "n", "ɲ"],
+    "ŋ":  ["m", "n", "ɲ"],
+    "s":  ["s", "tʃ"],
+    "h":  ["x"],
+    "r":  ["l", "r", "rr"],
+    "l":  ["l", "r"],
+    "ʋ":  ["b", "f"],
+    "j":  ["ʒ"]
+  }
+}

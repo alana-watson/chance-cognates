@@ -1,0 +1,60 @@
+{
+  "language": "Finnish",
+  "source_file": "data/finnish_swadesh.txt",
+  "word_count": 235,
+  "total_consonant_tokens": 588,
+  "consonants": {
+    "l": {
+      "count": 80,
+      "proportion": 0.136054
+    },
+    "k": {
+      "count": 79,
+      "proportion": 0.134354
+    },
+    "t": {
+      "count": 77,
+      "proportion": 0.130952
+    },
+    "s": {
+      "count": 75,
+      "proportion": 0.127551
+    },
+    "n": {
+      "count": 58,
+      "proportion": 0.098639
+    },
+    "m": {
+      "count": 49,
+      "proportion": 0.083333
+    },
+    "p": {
+      "count": 38,
+      "proportion": 0.064626
+    },
+    "ʋ": {
+      "count": 36,
+      "proportion": 0.061224
+    },
+    "h": {
+      "count": 35,
+      "proportion": 0.059524
+    },
+    "r": {
+      "count": 34,
+      "proportion": 0.057823
+    },
+    "j": {
+      "count": 17,
+      "proportion": 0.028912
+    },
+    "d": {
+      "count": 9,
+      "proportion": 0.015306
+    },
+    "ŋ": {
+      "count": 1,
+      "proportion": 0.001701
+    }
+  }
+}
