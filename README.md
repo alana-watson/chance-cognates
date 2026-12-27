@@ -1,94 +1,83 @@
-# chance-cognates
-A simulation tool for estimating the probability that apparent cognates between two unrelated languages arise by chance.
-Given consonant frequency data for two languages and a defined similarity mapping between their inventories, the pipeline generates a synthetic vocabulary list and searches them for chance phonetic and semantic matches.
+# Chance Cognates
 
-This project uses **Finnish** (Uralic) and **Spanish** (Indo-European) as its two source languages, but `generate_wordlists.py` and `find_cognates.py` are language agnostic.
+A simulation of how often unrelated languages produce look-alike words by chance.
 
----
+**Status:** finished · **Built with:** Python 3, standard library only · **Context:** LIN362 Historical Linguistics, University of Toronto · **Date:** April 2026, revised December 2026
 
-## Repository Structure
-```
-chance-cognates/
-│
-├── data/
-│   ├── finnish_swadesh.txt         # Finnish Swadesh list (Wiktionary)
-│   ├── finnish_frequencies.json    # Consonant frequencies derived from Swadesh list
-│   ├── spanish_frequencies.json    # Consonant frequencies from Guirao & García (1993)
-│   └── similarity_map.json         # Defined similarity pairs between Finnish and Spanish consonants
-│
-├── results/
-│   ├── finnish_wordlist.txt        # Generated Finnish synthetic wordlist
-│   └── spanish_wordlist.txt        # Generated Spanish synthetic wordlist
-│
-├── compute_finnish_frequencies.py  # Derive Finnish consonant frequencies from a word list
-├── generate_wordlists.py           # Generate synthetic wordlists from frequency data
-├── find_cognates.py                # Search for apparent cognates across the two wordlists
-│
-├── README.md
-└── requirements.txt
-```
+| Semantic window *s* | Words with a chance match, per 10, 000 | Share |
+| ---: | ---: | ---: |
+| 5 | 163 | 1.6% |
+| 11 | 352 | 3.5% |
+| 17 | 537 | 5.4% |
+| 23 | 717 | 7.2% |
+| 29 | 890 | 8.9% |
 
----
+*Finnish against Spanish, random three-consonant words, mean of 200 runs.*
 
-## Data Sources
-**Finnish** frequencies are derived by `compute_finnish_frequencies.py` from the Finnish Swadesh list sourced from Wiktionary (`data/finnish_swadesh.txt`).
-Character-level counting is done with two orthographic conversions:
-- `<ng>` → /ŋ/
-- `<v>` → /ʋ/
+The comparative method shows languages are related with regular sound correspondences that run through many words. Mass comparison, a method developed by Joseph Greenberg and later used to argue for very large families and even a single ancestor of all languages, relies instead on words that look alike in sound and meaning across many languages. Most historical linguists reject it, and the main objection is that loose resemblances turn up by chance.
 
-Geminate consonants (e.g. `<kk>`) are counted as two tokens of the same consonant.
+This project measures how often they do. It builds random vocabularies for two unrelated languages, Finnish and Spanish, applies a fixed matching rule, and counts the "cognates" that appear anyway.
 
-**Spanish** frequencies are taken directly from:
-> Guirao, M., & García Jurado, M. A. (2009). Frequency of occurrence of
-> phonemes in American Spanish. *Revue québécoise de linguistique*, 19(2),
-> 135–149. https://doi.org/10.7202/602680ar
+## What it found
 
-**Similarity mapping** between Finnish (L1) and Spanish (L2) consonants is
-defined in `data/similarity_map.json`. Pairs are considered similar if they
-share place of articulation or other phonetic features, broadly following the criteria used in mass comparison.
+**About one word in eleven finds a look-alike by accident.** At the widest window, 8.9% of words have at least one match in the other language.
 
----
+**Every one of these matches is an accident.** Both vocabularies are synthetic and random, so nothing in them is inherited. Under the matching rule, resemblances are what is produced by chance alone, so finding them is not evidence that the two languages are related.
 
-## Pipepline
+**Looser rules would find more.** Here all three consonants must match, in order, and only two languages are compared. Mass comparison frequently allows looser comparison rules, with consonants swapping place or deleting entirely, and it compares many languages at once. Each of these raises the number of chance matches.
 
-The three scripts are run in order:
-### 1. Compute Finnish frequencies
+The full results, for lists of 10,000 words. "Pairs" counts every matching pair of words. "Words" counts Finnish words with at least one match. The ± figure is the standard deviation across 200 runs.
+
+| *s* | Pairs, expected | Pairs, simulated | Words, quick formula | Words, exact | Words, simulated |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| 5 | 164.9 | 164.8 ± 12.2 | 163.9 | 163.3 | 163.3 ± 12.0 |
+| 11 | 362.9 | 360.4 ± 18.9 | 357.0 | 353.8 | 351.7 ± 18.0 |
+| 17 | 560.8 | 558.9 ± 24.0 | 546.3 | 538.7 | 536.6 ± 22.5 |
+| 23 | 758.8 | 757.7 ± 29.0 | 731.9 | 718.1 | 716.9 ± 26.5 |
+| 29 | 956.7 | 953.9 ± 32.6 | 913.8 | 892.2 | 889.6 ± 29.1 |
+
+## How it works
+
+1. `compute_finnish_frequencies.py` counts the consonants in a Finnish Swadesh list of 235 word forms. The Spanish counts come from a published corpus study.
+2. `data/similarity_map.json` lists, for each Finnish consonant, the Spanish consonants that are considered "similar". Similarity is judged based on place of articulation, and phonetic similarity.
+3. `generate_wordlists.py` draws 10,000 three-consonant words for each language, following those frequencies. Position in the list stands for meaning: word 40 in one language means the same as word 40 in the other, and neighbouring words are close in meaning. The list is circular, so the last word is next to the first.
+4. `find_cognates.py` takes each Finnish word and checks the *s* Spanish words centred on the same position. A match needs all three consonants to be similar, in order.
+5. `run_experiment.py` repeats this for 200 random seeds and sets the averages beside the expected values.
+
+## Reproduce the numbers
 
 ```bash
-python compute_finnish_frequencies.py \
-    --input  data/finnish_swadesh.txt \
-    --output data/finnish_frequencies.json
+python3 run_experiment.py        # prints both tables and writes results/summary.csv; takes a few minutes
+python3 -m unittest              # runs the tests
 ```
 
-Add `--verbose` to print a frequency table to the terminal.
-
-### 2. Generate synthetic wordlists
+To look at a single run, generate one pair of word lists and count the matches:
 
 ```bash
-python generate_wordlists.py \
-    --l1     data/finnish_frequencies.json \
-    --l2     data/spanish_frequencies.json \
-    --out-l1 results/finnish_wordlist.txt \
-    --out-l2 results/spanish_wordlist.txt
+python3 generate_wordlists.py --l1 data/finnish_frequencies.json --l2 data/spanish_frequencies.json --out-l1 results/finnish_wordlist.txt --out-l2 results/spanish_wordlist.txt --seed 5
+python3 find_cognates.py --l1 results/finnish_wordlist.txt --l2 results/spanish_wordlist.txt --similarity data/similarity_map.json
 ```
 
-Each wordlist contains 10,000 three-segment words (consonants only, e.g. `tʃ-r-n`) sampled according to the
-consonant frequency distribution of its language. Position on the list
-corresponds to meaning: word `i` in Finnish and word `i` in Spanish share the same meaning, and word `i+1` is considered "one semantic step away". Use `--seed` to set the random seed (default: 42).
-
-### 3. Find apparent cognates
+To rebuild the Finnish frequencies from the word list:
 
 ```bash
-python find_cognates.py \
-    --l1         results/finnish_wordlist.txt \
-    --l2         results/spanish_wordlist.txt \
-    --similarity data/similarity_map.json \
-    --s          5 11 17 23 29
+python3 compute_finnish_frequencies.py --input data/finnish_swadesh.txt --output data/finnish_frequencies.json
 ```
 
-For each value of `s`, the script counts word pairs where:
-- all three consonant positions are phonetically similar (per `similarity_map.json`), and
-- the L2 word is within `s//2` positions of the L1 word on the list
-  (the list wraps from word `n` back to word 1).
+## Limits
 
-Output is a table of `s` values and cognate counts.
+- **The two sets of frequencies are not like for like.** The Finnish figures come from a list of 235 dictionary forms, giving 588 consonants. Five words appear twice because they cover two meanings, and are counted twice.
+- **Finnish spelling is read almost letter by letter.** `ng` is counted as one /ŋ/ although it is long, and the nasal in `nk` is counted as /n/ although it is velar. The list has three such words.
+- **Words are three independent consonants.** Real languages restrict which sounds can sit where, and unrelated languages often share those restrictions. That probably makes chance resemblance more common, so these figures are more likely too low than too high.
+- **Only two languages are compared.** Mass comparison looks across many at once, and every extra language adds more chances for a match.
+- **The similarity rule is my own judgement.** 
+
+## Context and credits
+
+- Written for LIN362 Historical Linguistics at the University of Toronto, winter 2026. The design of the experiment belongs to Dr Nathan Sanders.
+- Finnish word list: Wiktionary, [Appendix: Finnish Swadesh list](https://en.wiktionary.org/wiki/Appendix:Finnish_Swadesh_list), retrieved 2026.
+- Spanish frequencies: Guirao, M., & García Jurado, M. A. (1990). Frequency of occurrence of phonemes in American Spanish. *Revue québécoise de linguistique*, 19(2), 135–149. https://doi.org/10.7202/602680ar
+
+## Licence
+
+The code is released under the MIT licence. `data/finnish_swadesh.txt` and the frequencies computed from it are derived from Wiktionary and are available under CC BY-SA 4.0.
