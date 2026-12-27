@@ -10,6 +10,10 @@ A pair of words is an apparent cognate if:
     - Semantic similarity: the L2 word sits within s//2 positions of the L1 word's position on
     the list (the list is circular, wrapping from word n back to word 1).
 
+Two totals are reported for each s:
+    - pairs: every matching pair of words, so one L1 word can count more than once.
+    - words: L1 words with at least one match, so each L1 word counts at most once.
+
 Usage
 -----
     python find_cognates.py \\
@@ -95,6 +99,21 @@ def count_cognates(l1_words, l2_words, similarity_map, s):
     return count
 
 
+def count_matched_words(l1_words, l2_words, similarity_map, s):
+    """
+    Count the L1 words that have at least one apparent cognate for a given value of s.
+
+    Stops at the first match, so a word with several matches is counted once.
+    """
+    n = len(l1_words)
+    count = 0
+    for i, l1_word in enumerate(l1_words):
+        window = semantic_window(i, s, n)
+        if any(is_phonetically_similar(l1_word, l2_words[j], similarity_map) for j in window):
+            count += 1
+    return count
+
+
 def parse_args():
     """Parse command-line arguments."""
     parser = argparse.ArgumentParser(
@@ -135,11 +154,12 @@ def main():
         )
 
     print(f"\nWordlist length : {n}")
-    print(f"{'s':>6}  {'cognates':>10}")
-    print("-" * 20)
+    print(f"{'s':>6}  {'pairs':>10} {'words':>10}")
+    print("-" * 30)
     for s in sorted(args.s):
-        count = count_cognates(l1_words, l2_words, similarity_map, s)
-        print(f"{s:>6}  {count:>10}")
+        pairs = count_cognates(l1_words, l2_words, similarity_map, s)
+        words = count_matched_words(l1_words, l2_words, similarity_map, s)
+        print(f"{s:>6}  {pairs:>10} {words:>10}")
 
     print()
 
