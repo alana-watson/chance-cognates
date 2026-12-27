@@ -13,7 +13,7 @@ its three segments.
 Output files contain one word per line, with position on the list corresponding to the same
 "meaning": word 1 in L1 and word 1 in L2 share the same meaning, and so on. Adjacent words
 are considered one semantic step apart, with the list wrapping around from word n back to word
-1, as required.
+1.
 
 Usage
 -----
@@ -76,7 +76,7 @@ def write_wordlist(words, path):
 def parse_args():
     """Parse command-line arguments."""
     parser = argparse.ArgumentParser(
-        description="Generate two consonant wordlists from frequency JSON  files, "
+        description="Generate two consonant wordlists from frequency JSON files, "
                     "one per language."
     )
     parser.add_argument(
@@ -100,7 +100,7 @@ def parse_args():
         metavar="FILE", help="Output path for L1 wordlist."
     )
     parser.add_argument(
-        "--out-l2", type=Path, default=Path("results/l2h_wordlist.txt"),
+        "--out-l2", type=Path, default=Path("results/l2_wordlist.txt"),
         metavar="FILE", help="Output path for L2 wordlist."
     )
     return parser.parse_args()

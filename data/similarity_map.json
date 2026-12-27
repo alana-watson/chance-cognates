@@ -1,5 +1,5 @@
 {
-  "description": "Similarity mapping for mass comparison exercise (Finnish -> Spanish). Each Finnish consonant lists the Spanish consonants considered phonetically similar: same or near place of articulation, with voicing alternations and manner approximations allowed.",
+  "description": "Similarity mapping (Finnish -> Spanish). Each Finnish consonant lists the Spanish consonants considered phonetically similar: same or near place of articulation, with voicing alternations and manner approximations allowed.",
   "L1": "Finnish",
   "L2": "Spanish",
   "similar_pairs": {

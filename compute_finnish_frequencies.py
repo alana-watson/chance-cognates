@@ -145,7 +145,7 @@ def parse_args():
         default=None,
         metavar="FILE",
         help=(
-            "Path for the JSON output file. If omitted, the result is printed"
+            "Path for the JSON output file. If omitted, the result is printed "
             "to stdout and no file is written."
         ),
     )

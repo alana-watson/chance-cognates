@@ -1,6 +1,6 @@
 {
   "language": "Spanish",
-  "source": "Guirao & Jurado (1990), FFrequency of Occurence of Phonemes in American Spanish",
+  "source": "Guirao & García Jurado (1990), Frequency of Occurrence of Phonemes in American Spanish",
   "total_consonant_tokens": 84576,
   "consonants": {
     "p":  { "count": 4392,  "proportion": 0.051930 },
